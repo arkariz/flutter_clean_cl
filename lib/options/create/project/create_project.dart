@@ -134,8 +134,10 @@ class CreateProject {
   /// Returns the template directory for generating files.
   Directory _getTemplateDirectory() {
     final currentUri = Platform.script;
-    final absolutePath = Directory(currentUri.toFilePath()).parent.parent.parent.parent.path;
-    final dir = Directory("$absolutePath/hosted/pub.dev/flutter_clean_cli-$version/lib/templates/create_project");
+    // final absolutePath = Directory(currentUri.toFilePath()).parent.parent.parent.parent.path;
+    // final dir = Directory("$absolutePath/hosted/pub.dev/flutter_clean_cli-$version/lib/templates/create_project");
+    final absolutePath = Directory(currentUri.toFilePath()).parent.parent.path;
+    final dir = Directory("$absolutePath/lib/templates/create_project");
     if (!dir.existsSync()) {
       ConsoleOutput.log(errorOutput: 'Error: Template does not exist in ${dir.path}');
       exit(1);

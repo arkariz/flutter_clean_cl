@@ -1,1 +1,1 @@
-enum Create{project, dataModule}
+enum Create{project, dataModule, networkManager}
